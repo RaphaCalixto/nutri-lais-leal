@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta Estrita de 3 Cores — 80-85% Branco + Verde Claro, 15% Contraste Verde Esmeralda (#1F7953) */
+  --bg-alabaster: #fafbf8;
+  --bg-white: #ffffff;
+  --sage-50: #eff6f1;
+  --sage-100: #e3f0e7;
+  --sage-200: #cde4d4;
+  --sage-300: #a9d0b7;
+  --sage-500: #4c7c5e;
+  --sage-900: #102418;
+  --sage-700: #2f4d3b;
+
+  /* 3ª Cor de Contraste Solicitada (#1F7953) */
+  --accent-emerald: #1f7953;
+  --accent-emerald-hover: #175e40;
+  --accent-emerald-active: #124a32;
+  --accent-emerald-soft: #e6f3ec;
+}
+
+@theme inline {
+  --color-background: var(--bg-alabaster);
+  --color-foreground: var(--sage-900);
+  --color-sage-50: var(--sage-50);
+  --color-sage-100: var(--sage-100);
+  --color-sage-200: var(--sage-200);
+  --color-sage-300: var(--sage-300);
+  --color-sage-500: var(--sage-500);
+  --color-sage-700: var(--sage-700);
+  --color-sage-900: var(--sage-900);
+  --color-accent: var(--accent-emerald);
+  --color-accent-hover: var(--accent-emerald-hover);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-alabaster);
+  color: var(--sage-900);
+}
+
+body {
+  background-color: var(--bg-alabaster);
+  color: var(--sage-900);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Padrão sutil de ícones line-art de frutas (pera, abacate, cítrico, maçã) */
+.hero-fruit-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none'%3E%3Cg stroke='%234c7c5e' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round' opacity='0.18'%3E%3C!-- Pera --%3E%3Cpath d='M55 24c0-5 2-9 6-12m-1 5c5-4 11-3 13 2-5 3-10 2-13-2z'/%3E%3Cpath d='M55 24c-7 2-10 11-12 20-3 11-11 17-11 28 0 12 10 20 23 20s23-8 23-20c0-11-8-17-11-28-2-9-5-18-12-20z'/%3E%3C!-- Abacate --%3E%3Cpath d='M178 24c-11 0-21 20-23 39-2 17 9 30 23 30s25-13 23-30c-2-19-12-39-23-39z'/%3E%3Cellipse cx='178' cy='66' rx='10' ry='12'/%3E%3C!-- Rodela citrica --%3E%3Ccircle cx='60' cy='174' r='28'/%3E%3Ccircle cx='60' cy='174' r='23'/%3E%3Cpath d='M60 151v46M37 174h46M44 158l32 32M76 158l-32 32'/%3E%3Ccircle cx='60' cy='174' r='4'/%3E%3C!-- Maca --%3E%3Cpath d='M178 148c0-5 3-10 7-13m-1 6c6-5 12-4 15 1-5 4-11 3-15-1z'/%3E%3Cpath d='M178 152c-6-4-15-4-21 3-7 8-7 24-1 36 5 10 12 14 18 11 3-1 5-1 8 0 6 3 13-1 18-11 6-12 6-28-1-36-6-7-15-7-21-3z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Textura botânica sutil para profundidade */
+.botanical-grid {
+  background-image:
+    linear-gradient(to right, rgba(31, 121, 83, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 121, 83, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Sombras em camadas com temperatura verde-botânica */
+.shadow-botanical {
+  box-shadow:
+    0 4px 12px -2px rgba(16, 36, 24, 0.05),
+    0 16px 32px -6px rgba(31, 121, 83, 0.14);
+}
+
+/* Sombra para botões em #1F7953 */
+.shadow-cta {
+  box-shadow:
+    0 6px 18px -3px rgba(31, 121, 83, 0.34),
+    0 12px 28px -6px rgba(16, 36, 24, 0.12);
+}
+
+/* Formatos especiais para cards variados */
+.card-chamfer {
+  clip-path: polygon(
+    0 24px,
+    24px 0,
+    100% 0,
+    100% calc(100% - 24px),
+    calc(100% - 24px) 100%,
+    0 100%
+  );
+}
+
+/* Levitação orgânica estilo Delta Quiz */
+@keyframes floatBobA {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0px, -12px, 0) rotate(3deg);
+  }
+}
+
+@keyframes floatBobB {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(3px, 11px, 0) rotate(-3.5deg);
+  }
+}
+
+@keyframes floatBobC {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-4px, -9px, 0) rotate(-2.5deg);
+  }
+}
+
+.animate-bob-a {
+  animation: floatBobA 5.2s ease-in-out infinite;
+}
+
+.animate-bob-b {
+  animation: floatBobB 6.1s ease-in-out infinite;
+}
+
+.animate-bob-c {
+  animation: floatBobC 5.7s ease-in-out infinite;
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft 32s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight 36s linear infinite;
+}
+
+.marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.4px #102418;
+}
+
+/* Scrollbar oculta para trilho horizontal no mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-bob-a,
+  .animate-bob-b,
+  .animate-bob-c {
+    animation: none;
+  }
+}
