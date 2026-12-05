@@ -6,10 +6,10 @@ Landing page institucional e de alta conversão desenvolvida para a nutricionist
 
 ## Capturas de Tela
 
-### 1. Hero — Apresentação, Padrão Line-Art & Retrato Oficial
+### 1. Hero — Retrato Recortado, Marca d'Água Tipográfica & Card Instagram
 ![Hero da landing page Laís Leal Nutricionista](docs/screenshots/01-hero.png)
 
-### 2. Método Lais Leal — Scrollytelling Horizontal Fixado (`ScrollTrigger`)
+### 2. Faixa Animada 1 Linha & Método Lais Leal (Scrollytelling Horizontal)
 ![Método Lais Leal em trilho horizontal animado](docs/screenshots/02-metodo-horizontal.png)
 
 ### 3. Especialidades — Cards Animados em Formatos Distintos & Banner Final
@@ -18,11 +18,11 @@ Landing page institucional e de alta conversão desenvolvida para a nutricionist
 ### 4. Triagem Interativa por Objetivo
 ![Triagem interativa de objetivos nutricionais](docs/screenshots/04-triagem.png)
 
-### 5. Avaliações Reais do Google (5,0 ★ · 140 avaliações)
+### 5. Avaliações Reais do Google (15 Avaliações com Fotos Reais · 5,0 ★)
 ![Seção de avaliações reais do Google](docs/screenshots/05-avaliacoes-google.png)
 
-### 6. Rodapé 4K & Widget Flutuante de WhatsApp
-![Rodapé com wallpaper 4K de frutas e widget de WhatsApp](docs/screenshots/06-rodape-whatsapp.png)
+### 6. CTA Final com Frutas, Rodapé Verde Botânico & WhatsApp
+![CTA final e rodapé](docs/screenshots/06-rodape-whatsapp.png)
 
 ### 7. Responsividade Mobile (`390×844`)
 <img src="docs/screenshots/07-mobile-hero.png" alt="Versão Mobile" width="320" />

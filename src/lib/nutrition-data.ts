@@ -35,7 +35,7 @@ export interface FaqItem {
 
 export interface GoogleReviewItem {
   author: string;
-  initial: string;
+  avatar: string;
   rating: number;
   timeAgo: string;
   text: string;
@@ -51,25 +51,109 @@ export const GOOGLE_REVIEWS_URL =
 
 export const GOOGLE_REVIEWS: GoogleReviewItem[] = [
   {
-    author: "Paula Pereira",
-    initial: "P",
+    author: "Stefany Oliveira",
+    avatar: "/images/reviews/stefany.jpg",
     rating: 5,
     timeAgo: "3 meses atrás",
-    text: "Lais é super atenciosa, me ajudou a criar uma rotina saudável no meio de uma rotina caótica. Fez a minha dieta fica fácil adaptando ao meus gostos…",
+    text: "Excelente profissional! Muito atenciosa, acolhedora e cuidadosa em entender minhas necessidades e minha rotina. O acompanhamento é personalizado e ela explica tudo de forma clara, sem julgamentos.",
   },
   {
-    author: "Stefany Oliveira",
-    initial: "S",
+    author: "Paula Pereira",
+    avatar: "/images/reviews/paula.jpg",
     rating: 5,
     timeAgo: "3 meses atrás",
-    text: "Excelente profissional! Muito atenciosa, acolhedora e cuidadosa em entender minhas necessidades e minha rotina. O acompanhamento é personalizado e ela explica…",
+    text: "Lais é super atenciosa, me ajudou a criar uma rotina saudável no meio de uma rotina caótica. Fez a minha dieta ficar fácil adaptando aos meus gostos. Nos primeiros 15 dias senti diferença e perdi 4 cm de abdômen.",
+  },
+  {
+    author: "Wellington Francelino",
+    avatar: "/images/reviews/wellington.jpg",
+    rating: 5,
+    timeAgo: "4 meses atrás",
+    text: "Excelente profissional, tirou todas as minhas dúvidas e me auxiliou no meu processo de emagrecimento, com um acompanhamento próximo e com uma dieta dentro da minha rotina. Nota 10.",
+  },
+  {
+    author: "Luana Souza",
+    avatar: "/images/reviews/luana.jpg",
+    rating: 5,
+    timeAgo: "4 meses atrás",
+    text: "Excelente profissional, atenciosa, tira todas as dúvidas e tem total atenção para montar um plano alimentar de acordo com as nossas restrições.",
   },
   {
     author: "Miin",
-    initial: "M",
+    avatar: "/images/reviews/miin.jpg",
     rating: 5,
     timeAgo: "6 meses atrás",
-    text: "Ela é simplesmente maravilhosa!! Super atenciosa, tira todas as suas dúvidas, sempre está disponível quando você precisa, respeita sua rotina e seu momento…",
+    text: "Ela é simplesmente maravilhosa!! Super atenciosa, tira todas as suas dúvidas, sempre está disponível quando você precisa, respeita sua rotina e seu momento, não força uma mudança radical.",
+  },
+  {
+    author: "Silvio Aurelio",
+    avatar: "/images/reviews/silvio.jpg",
+    rating: 5,
+    timeAgo: "3 meses atrás",
+    text: "Excelente profissional, a consulta foi leve e esclarecedora, além de criar um plano alimentar incrível. Obrigado.",
+  },
+  {
+    author: "Darlene Nascimento",
+    avatar: "/images/reviews/darlene.jpg",
+    rating: 5,
+    timeAgo: "3 meses atrás",
+    text: "Minha nutricionista maravilhosa, super atenciosa e dedicada, parabéns pelo excelente trabalho.",
+  },
+  {
+    author: "Júlia Mendes",
+    avatar: "/images/reviews/julia.jpg",
+    rating: 5,
+    timeAgo: "10 meses atrás",
+    text: "Excelente profissional! Muito gentil, cuidadosa e atenciosa em cada detalhe. Dá pra perceber o carinho que ela tem com os pacientes, sempre explicando tudo com calma. Me senti acolhida logo no primeiro atendimento.",
+  },
+  {
+    author: "Amanda Vital",
+    avatar: "/images/reviews/amanda.jpg",
+    rating: 5,
+    timeAgo: "1 ano atrás",
+    text: "Nutricionista maravilhosa, super atenciosa. Escutou sobre as minhas dificuldades em seguir uma dieta e adaptou o plano alimentar com as minhas preferências e levando em consideração a minha rotina.",
+  },
+  {
+    author: "Michelle Nunes",
+    avatar: "/images/reviews/michelle.jpg",
+    rating: 5,
+    timeAgo: "1 ano atrás",
+    text: "Adorei o atendimento, me ouviu e me orientou, totalmente diferente de outros profissionais. Procurou saber o que gosto e introduzir coisas novas. Que seu trabalho continue inspirando pessoas.",
+  },
+  {
+    author: "Otavia Lacerda",
+    avatar: "/images/reviews/otavia.jpg",
+    rating: 5,
+    timeAgo: "7 meses atrás",
+    text: "Ótima profissional, me atendeu bem e montou um plano alimentar que foi possível realizar.",
+  },
+  {
+    author: "Lu Figueiredo",
+    avatar: "/images/reviews/lu-figueiredo.jpg",
+    rating: 5,
+    timeAgo: "4 meses atrás",
+    text: "Ótimo atendimento. Muito atenciosa!",
+  },
+  {
+    author: "Psicóloga Érica Santos",
+    avatar: "/images/reviews/erica.jpg",
+    rating: 5,
+    timeAgo: "1 ano atrás",
+    text: "Excelente profissional, super atenciosa e dedicada. Me senti muito confortável na consulta para expressar minhas inseguranças e desafios, me fazendo entender que a comida é nossa aliada.",
+  },
+  {
+    author: "Amannda R. Amaral",
+    avatar: "/images/reviews/amannda-amaral.jpg",
+    rating: 5,
+    timeAgo: "6 meses atrás",
+    text: "Foi maravilhosa! Dra. Lais é uma excelente profissional!!!!!",
+  },
+  {
+    author: "rodrigo t. grow",
+    avatar: "/images/reviews/rodrigo.jpg",
+    rating: 5,
+    timeAgo: "6 meses atrás",
+    text: "Muito bom o atendimento, educada, atenciosa e demonstra muita segurança no que faz... recomendo.",
   },
 ];
 

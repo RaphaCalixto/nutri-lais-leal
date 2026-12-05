@@ -1,11 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { motion } from "framer-motion";
-import { ArrowUpRight, Quote, Star } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Star } from "lucide-react";
 import {
   GOOGLE_RATING,
   GOOGLE_REVIEWS,
@@ -13,11 +9,9 @@ import {
   GOOGLE_REVIEWS_URL,
 } from "@/lib/nutrition-data";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
 function GoogleBadgeIcon() {
   return (
-    <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+    <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
       <path
         fill="#4285F4"
         d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
@@ -39,162 +33,123 @@ function GoogleBadgeIcon() {
 }
 
 export function GoogleReviewsSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.set(".review-card-item", { y: 30, opacity: 0 });
-
-        ScrollTrigger.batch(".review-card-item", {
-          interval: 0.12,
-          batchMax: 3,
-          start: "top 86%",
-          once: true,
-          onEnter: (batch) => {
-            gsap.to(batch, {
-              y: 0,
-              opacity: 1,
-              duration: 0.75,
-              stagger: 0.12,
-              ease: "power3.out",
-              overwrite: true,
-            });
-          },
-        });
-      });
-
-      return () => mm.revert();
-    },
-    { scope: sectionRef }
-  );
+  const loopReviews = [...GOOGLE_REVIEWS, ...GOOGLE_REVIEWS];
 
   return (
     <section
       id="avaliacoes"
-      ref={sectionRef}
-      className="relative bg-[#fafbf8] py-20 sm:py-28 border-t border-[#cde4d4]"
+      className="relative bg-[#fafbf8] py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Cabeçalho + Card Resumo Oficial do Google */}
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <span className="inline-block rounded-full bg-[#1f7953] px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-white">
-              Avaliações Reais no Google
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#102418] sm:text-4xl lg:text-[2.75rem] leading-[1.12]">
-              O que os pacientes dizem sobre o acompanhamento.
-            </h2>
-          </div>
-
-          {/* Selo consolidado 5,0 / 140 avaliações */}
-          <div className="flex flex-wrap items-center justify-between gap-5 rounded-[28px] border border-[#a9d0b7] bg-[#e3f0e7] px-6 py-4 shadow-botanical">
-            <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white border border-[#cde4d4] shadow-sm">
-                <GoogleBadgeIcon />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-display text-2xl font-bold text-[#102418]">
-                    {GOOGLE_RATING}
-                  </span>
-                  <div className="flex items-center gap-0.5" aria-label="Nota 5 de 5 estrelas">
-                    {Array.from({ length: 5 }).map((_, idx) => (
-                      <Star
-                        key={idx}
-                        className="h-4 w-4 fill-[#1f7953] text-[#1f7953]"
-                        aria-hidden="true"
-                      />
-                    ))}
-                  </div>
-                </div>
-                <span className="block font-mono text-xs text-[#2f4d3b]">
-                  Baseado em {GOOGLE_REVIEW_COUNT} avaliações no Google
-                </span>
-              </div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        {/* Card verde grande de fundo (igual ao vídeo de referência, na nossa paleta) */}
+        <div
+          className="relative overflow-hidden rounded-[36px] py-14 sm:py-20 shadow-botanical"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 0%, rgba(31, 121, 83, 0.42), transparent 55%), linear-gradient(180deg, #164832 0%, #102d20 100%)",
+          }}
+        >
+          {/* Cabeçalho centralizado conforme o vídeo */}
+          <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#a9d0b7]/30 bg-white/10 px-4 py-1.5 text-xs font-medium text-[#e3f0e7] backdrop-blur-sm">
+              <GoogleBadgeIcon />
+              <span className="font-mono">
+                {GOOGLE_RATING} ★ · {GOOGLE_REVIEW_COUNT} avaliações reais no Google
+              </span>
             </div>
 
-            <motion.a
+            <h2 className="mt-5 font-display text-3xl font-medium tracking-tight text-white sm:text-5xl leading-[1.12]">
+              O que os meus pacientes
+              <br />
+              dizem sobre{" "}
+              <span className="italic font-normal text-[#a9d0b7]">
+                meu atendimento?
+              </span>
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#cde4d4] sm:text-base">
+              Histórias reais publicadas no Google por quem transformou a alimentação
+              com leveza e acompanhamento próximo.
+            </p>
+          </div>
+
+          {/* Trilho contínuo de cards brancos com fotos reais */}
+          <div className="relative mt-12">
+            {/* Gradientes laterais sutis integrando ao card verde */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-20 bg-gradient-to-r from-[#133b29] to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-20 bg-gradient-to-l from-[#133b29] to-transparent"
+            />
+
+            <div className="overflow-x-auto sm:overflow-hidden no-scrollbar">
+              <div className="animate-marquee-reviews flex w-max items-stretch gap-5 px-6 sm:px-10">
+                {loopReviews.map((review, index) => (
+                  <article
+                    key={`${review.author}-${index}`}
+                    className="flex w-[290px] sm:w-[340px] shrink-0 flex-col justify-between gap-5 rounded-[22px] bg-white p-6 text-[#102418] shadow-lg"
+                  >
+                    <div className="space-y-4">
+                      {/* 5 estrelas */}
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-1" aria-label="5 estrelas">
+                          {Array.from({ length: review.rating }).map((_, idx) => (
+                            <Star
+                              key={idx}
+                              className="h-4 w-4 fill-[#1f7953] text-[#1f7953]"
+                              aria-hidden="true"
+                            />
+                          ))}
+                        </div>
+                        <GoogleBadgeIcon />
+                      </div>
+
+                      <p className="text-sm leading-relaxed text-[#2f4d3b]">
+                        &ldquo;{review.text}&rdquo;
+                      </p>
+                    </div>
+
+                    {/* Foto real do avaliador + nome + tempo */}
+                    <div className="flex items-center gap-3 pt-3 border-t border-[#e3f0e7]">
+                      <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#cde4d4] bg-[#eff6f1]">
+                        <Image
+                          src={review.avatar}
+                          alt={`Foto de ${review.author}`}
+                          fill
+                          sizes="40px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="block truncate text-sm font-semibold text-[#102418]">
+                          {review.author}
+                        </span>
+                        <span className="block font-mono text-[11px] text-[#4c7c5e]">
+                          {review.timeAgo}
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Link para ver todas as 140 avaliações no Google */}
+          <div className="relative z-10 mt-10 text-center">
+            <a
               href={GOOGLE_REVIEWS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.03, y: -1 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#1f7953] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#175e40]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#e3f0e7] px-6 py-3 text-xs font-semibold text-[#102418] shadow-sm transition-colors hover:bg-white"
             >
-              Ver todas as {GOOGLE_REVIEW_COUNT}
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </motion.a>
+              Ver todas as {GOOGLE_REVIEW_COUNT} avaliações no Google
+              <ArrowUpRight className="h-4 w-4 text-[#1f7953]" aria-hidden="true" />
+            </a>
           </div>
-        </div>
-
-        {/* Grade com avaliações reais de pacientes */}
-        <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
-          {GOOGLE_REVIEWS.map((review, index) => {
-            const isCenter = index === 1;
-            return (
-              <motion.article
-                key={review.author}
-                whileHover={{ y: -5 }}
-                transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                className={`review-card-item relative flex flex-col justify-between gap-6 p-7 sm:p-8 shadow-botanical border ${
-                  isCenter
-                    ? "rounded-[48px_16px_48px_16px] bg-[#e3f0e7] border-[#a9d0b7]"
-                    : "rounded-[28px] bg-white border-[#cde4d4]"
-                }`}
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-1" aria-label="5 estrelas">
-                      {Array.from({ length: review.rating }).map((_, idx) => (
-                        <Star
-                          key={idx}
-                          className="h-4 w-4 fill-[#1f7953] text-[#1f7953]"
-                          aria-hidden="true"
-                        />
-                      ))}
-                    </div>
-                    <Quote
-                      className="h-6 w-6 text-[#a9d0b7]"
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  <p className="text-sm leading-relaxed text-[#102418] sm:text-base">
-                    &ldquo;{review.text}&rdquo;
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between gap-3 border-t border-[#cde4d4] pt-4">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1f7953] font-display text-base font-semibold text-white">
-                      {review.initial}
-                    </span>
-                    <div>
-                      <span className="block text-sm font-semibold text-[#102418]">
-                        {review.author}
-                      </span>
-                      <span className="block font-mono text-[11px] text-[#2f4d3b]">
-                        {review.timeAgo}
-                      </span>
-                    </div>
-                  </div>
-
-                  <a
-                    href={GOOGLE_REVIEWS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#cde4d4] bg-[#fafbf8] px-3 py-1 font-mono text-[10px] font-medium text-[#2f4d3b] hover:border-[#1f7953] transition-colors"
-                  >
-                    <GoogleBadgeIcon />
-                    Google
-                  </a>
-                </div>
-              </motion.article>
-            );
-          })}
         </div>
       </div>
     </section>

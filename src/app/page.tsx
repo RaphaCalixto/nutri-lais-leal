@@ -65,8 +65,8 @@ export default function HomePage() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
-        <MethodologyPinnedSection />
         <MarqueeStrip />
+        <MethodologyPinnedSection />
         <ServicesSection />
         <InteractiveQuizSection />
         <AboutSection />
