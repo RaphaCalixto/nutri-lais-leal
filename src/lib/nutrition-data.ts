@@ -42,7 +42,9 @@ export interface GoogleReviewItem {
 }
 
 export const WHATSAPP_NUMBER = "5511917908668";
+export const CONTACT_EMAIL = "laislealm@hotmail.com";
 export const INSTAGRAM_HANDLE = "@nutrilaisleal";
+export const INSTAGRAM_URL = "https://www.instagram.com/nutrilaisleal/";
 export const CRN_LABEL = "CRN-3 71644";
 export const GOOGLE_RATING = "5,0";
 export const GOOGLE_REVIEW_COUNT = 140;

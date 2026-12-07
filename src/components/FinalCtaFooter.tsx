@@ -4,11 +4,33 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Leaf, Mail, MessageCircle, Star } from "lucide-react";
 import {
+  CONTACT_EMAIL,
   CRN_LABEL,
   GOOGLE_REVIEWS_URL,
   INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
   buildWhatsAppLink,
 } from "@/lib/nutrition-data";
+
+/** Ícone vetorial do Instagram reutilizado no rodapé */
+function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
 export function FinalCtaFooter() {
   const ctaLink = buildWhatsAppLink(
@@ -112,26 +134,13 @@ export function FinalCtaFooter() {
 
               <div className="flex items-center gap-3 pt-1">
                 <a
-                  href="https://www.instagram.com/nutrilaisleal/"
+                  href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram da Dra. Laís Leal"
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1f7953]/25 border border-[#1f7953]/50 text-[#e3f0e7] transition-colors hover:bg-[#1f7953] hover:text-white"
                 >
-                  <svg
-                    className="h-4 w-4"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                  </svg>
+                  <InstagramIcon className="h-4 w-4" />
                 </a>
                 <a
                   href={ctaLink}
@@ -218,7 +227,16 @@ export function FinalCtaFooter() {
                 <li className="flex items-center gap-2.5">
                   <Mail className="h-4 w-4 shrink-0 text-[#4c7c5e]" aria-hidden="true" />
                   <a
-                    href="https://www.instagram.com/nutrilaisleal/"
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="hover:text-white transition-colors"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <InstagramIcon className="h-4 w-4 shrink-0 text-[#4c7c5e]" />
+                  <a
+                    href={INSTAGRAM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-white transition-colors"
