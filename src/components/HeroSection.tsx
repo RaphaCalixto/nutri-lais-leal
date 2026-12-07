@@ -76,7 +76,7 @@ export function HeroSection() {
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Coluna Esquerda: Copy editorial minimalista conforme referência */}
-          <div className="lg:col-span-6 pb-12 sm:pb-20 lg:pb-24 space-y-6">
+          <div className="lg:col-span-6 pb-4 md:pb-16 lg:pb-24 space-y-6">
             <div className="hero-stagger flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#a9d0b7] bg-[#e3f0e7] text-[#1f7953]">
                 <Leaf className="h-5 w-5" aria-hidden="true" />
@@ -104,7 +104,7 @@ export function HeroSection() {
               performance esportiva, gestação ou rotina diária.
             </p>
 
-            <div className="hero-stagger pt-1">
+            <div className="hero-stagger hidden md:block pt-1">
               <motion.a
                 href={ctaUrl}
                 target="_blank"
